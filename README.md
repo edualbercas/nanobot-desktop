@@ -10,10 +10,6 @@ It runs silently in the system tray, allowing you to open, hide, or reload the N
 
 ---
 
-https://github.com/user-attachments/assets/6bee6b68-6a36-4d26-8a06-c97397c9a201
-
----
-
 ## Features
 
 - 🚀 **Dedicated & Optimized Browser:** Automatically loads `http://127.0.0.1:8765/#/new` (configurable IP/port).
@@ -31,7 +27,10 @@ https://github.com/user-attachments/assets/6bee6b68-6a36-4d26-8a06-c97397c9a201
 
 ## Demo
 
-<video src="https://raw.githubusercontent.com/edualbercas/nanobot-desktop/main/demo.mp4" width="480" controls></video>
+
+https://github.com/user-attachments/assets/625c001a-bac8-484d-96ef-3757be2078e6
+
+
 
 ---
 
