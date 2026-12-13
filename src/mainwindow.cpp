@@ -20,6 +20,7 @@
 #include <QHostAddress>
 #include <QRegularExpression>
 #include <QAbstractSocket>
+#include <QWebEngineSettings>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -65,6 +66,18 @@ void MainWindow::setupUi() {
     m_view = new QWebEngineView(this);
     m_view->setPage(page);
     m_stackedWidget->addWidget(m_view);
+
+    // Enable hardware acceleration and performance settings
+    QWebEngineSettings *settings = page->settings();
+    settings->setAttribute(QWebEngineSettings::WebAttribute::WebGLEnabled, true);
+    settings->setAttribute(QWebEngineSettings::WebAttribute::Accelerated2dCanvasEnabled, true);
+    settings->setAttribute(QWebEngineSettings::WebAttribute::LocalStorageEnabled, true);
+    settings->setAttribute(QWebEngineSettings::WebAttribute::JavascriptCanOpenWindows, true);
+    settings->setAttribute(QWebEngineSettings::WebAttribute::PlaybackRequiresUserGesture, false);
+    
+    // Profile cache settings for better performance
+    profile->setHttpCacheType(QWebEngineProfile::HttpCacheType::DiskHttpCache);
+    profile->setHttpCacheMaximumSize(100 * 1024 * 1024); // 100MB cache
 
     // Page 1: Error / Connection page
     m_errorWidget = new QWidget(this);

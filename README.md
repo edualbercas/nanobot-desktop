@@ -13,6 +13,7 @@ It runs silently in the system tray, allowing you to open, hide, or reload the N
 ## Features
 
 - 🚀 **Dedicated & Optimized Browser:** Automatically loads `http://127.0.0.1:8765/#/new` (configurable IP/port).
+- ⚡ **GPU Hardware Acceleration:** OpenGL/Vulkan support via Qt WebEngine (Chromium) for smooth rendering, WebGL, accelerated 2D canvas, and video decode.
 - ⚙️ **System Tray:** Continuous background execution without interrupting your workflow.
 - 🔔 **Integrated Notifications:** Receives and displays web notifications as native Linux desktop notifications via `notify-send`.
 - 🛠️ **Connection Manager:** Friendly interface to retry connection and configure server IP/hostname and port with validation.
@@ -31,6 +32,40 @@ It runs silently in the system tray, allowing you to open, hide, or reload the N
 https://github.com/user-attachments/assets/625c001a-bac8-484d-96ef-3757be2078e6
 
 
+
+---
+
+## GPU Hardware Acceleration
+
+The application includes optimized GPU acceleration support for Linux desktops (X11/Wayland) with NVIDIA, AMD, and Intel GPUs.
+
+### Enabled Features
+- **GPU Rasterization** - Offloads drawing operations to GPU
+- **Zero-Copy Buffers** - Reduces CPU-GPU memory copies
+- **Accelerated 2D Canvas** - Hardware-accelerated HTML5 canvas
+- **Accelerated Video Decode** - Hardware video decoding (VA-API/VDPAU/NVDEC)
+- **WebGL / WebGL2** - Full 3D graphics support in web content
+- **Canvas Out-of-Process Rasterization** - Improved stability and performance
+
+### Configuration
+The app automatically configures optimal Chromium flags for your GPU:
+- **NVIDIA (proprietary drivers)**: Uses native OpenGL/Vulkan via GBM
+- **AMD/Intel (Mesa)**: Uses Vulkan or OpenGL via Mesa
+- **X11 (XFCE, KDE, etc.)**: Forces XCB platform for best compatibility
+
+### Verify GPU Acceleration
+1. Open the application
+2. Right-click → **Inspect** (opens DevTools)
+3. Navigate to `chrome://gpu`
+4. Check **Graphics Feature Status** - all items should show "Hardware accelerated"
+
+### Troubleshooting
+If you experience issues on older GPUs (e.g., NVIDIA Kepler/GT 700 series):
+```bash
+# Force software rendering (disables GPU acceleration)
+export QTWEBENGINE_CHROMIUM_FLAGS="--disable-gpu --disable-gpu-compositing"
+nanobot-desktop
+```
 
 ---
 
@@ -152,11 +187,13 @@ The source code is structured cleanly and optimally:
 ## Quality & Performance
 
 - **Smart Memory Usage:** CPU and GPU usage drops significantly when the window is minimized or sent to the background via the system tray.
+- **GPU Accelerated Rendering:** Hardware-accelerated WebGL, Canvas 2D, and video decode via Chromium GPU process.
 - **No Bloat:** Completely free of heavy JS frameworks (Electron, Tauri) or intermediate software layers.
 - **Native Integration:** Works on X11 and Wayland, integrates with any desktop environment.
 
 ## Recent Improvements
 
+- **GPU Hardware Acceleration (OpenGL/Vulkan)** via Qt WebEngine - optimized Chromium flags for NVIDIA, AMD, Intel GPUs on X11/Wayland
 - **IP/Hostname validation** in connection settings (supports IPv4, IPv6, and RFC 1123 hostnames)
 - **Window geometry persistence** on all hide/close actions (tray menu, tray icon click, window close)
 - **Application identity** set via `QApplication::setOrganizationName/ApplicationName` for proper QSettings paths

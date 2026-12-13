@@ -4,9 +4,32 @@
 #include <QMessageBox>
 #include <QTimer>
 #include <QCommandLineParser>
+#include <QCoreApplication>
 #include "mainwindow.h"
 
 int main(int argc, char *argv[]) {
+    // Enable hardware acceleration / OpenGL support BEFORE QApplication
+    // NVIDIA GT 710 (Kepler) on X11/XFCE - Let Chromium auto-detect, just enable GPU features
+    qputenv("__GLX_VENDOR_LIBRARY_NAME", "nvidia");
+    qputenv("LIBGL_DRI3_DISABLE", "1");
+    
+    // Minimal flags - enable GPU acceleration, let Chromium choose backend
+    qputenv("QTWEBENGINE_CHROMIUM_FLAGS",
+        "--enable-gpu-rasterization "
+        "--enable-zero-copy "
+        "--enable-accelerated-2d-canvas "
+        "--enable-accelerated-video-decode "
+        "--ignore-gpu-blocklist "
+        "--enable-features=CanvasOopRasterization "
+        "--disable-features=UseSkiaRenderer "
+        "--gpu-sandbox-failures-fatal=no");
+    
+    // Qt OpenGL attributes - just share contexts
+    QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
+    
+    // Force XCB platform (X11)
+    qputenv("QT_QPA_PLATFORM", "xcb");
+
     // Set library path or any other specific configurations if needed
     QApplication app(argc, argv);
 
