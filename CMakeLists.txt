@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(nanobot-desktop LANGUAGES CXX)
+project(agent-desktop LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -10,13 +10,13 @@ set(CMAKE_AUTOUIC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Widgets WebEngineWidgets WebEngineCore)
 
-add_executable(nanobot-desktop
+add_executable(agent-desktop
     src/main.cpp
     src/mainwindow.h
     src/mainwindow.cpp
 )
 
-target_link_libraries(nanobot-desktop PRIVATE
+target_link_libraries(agent-desktop PRIVATE
     Qt6::Core
     Qt6::Widgets
     Qt6::WebEngineWidgets
@@ -24,4 +24,4 @@ target_link_libraries(nanobot-desktop PRIVATE
 )
 
 # Installation rules
-install(TARGETS nanobot-desktop DESTINATION bin)
+install(TARGETS agent-desktop DESTINATION bin)

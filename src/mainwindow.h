@@ -31,15 +31,15 @@ private slots:
     void retryConnection();
     void configureConnection();
     void forceQuit();
-    void openNanobot();
-    void hideNanobot();
+    void openAgent();
+    void hideAgent();
     void reloadPage();
     void showAbout();
 
 private:
     void setupUi();
     void setupTray();
-    QIcon createNanobotIcon();
+    QIcon createAgentIcon();
     void saveWindowGeometry();
 
     QStackedWidget *m_stackedWidget;

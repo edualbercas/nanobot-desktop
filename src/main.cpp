@@ -34,12 +34,12 @@ int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
     // Application identification for proper settings/storage locations
-    QApplication::setOrganizationName("NanobotDesktop");
-    QApplication::setApplicationName("NanobotDesktop");
+    QApplication::setOrganizationName("AgentDesktop");
+    QApplication::setApplicationName("AgentDesktop");
 
     // Parse command line arguments
     QCommandLineParser parser;
-    parser.setApplicationDescription("Nanobot Desktop - A desktop client for Nanobot");
+    parser.setApplicationDescription("Agent Desktop - A generic desktop client for AI agents");
     parser.addHelpOption();
     parser.addVersionOption();
     
@@ -53,7 +53,7 @@ int main(int argc, char *argv[]) {
     bool startInBackground = parser.isSet(backgroundOption);
 
     // Single instance check using QLocalServer
-    const QString serverName = "NanobotDesktop-SingleInstance";
+    const QString serverName = "AgentDesktop-SingleInstance";
 
     // Try to connect to existing instance
     QLocalSocket socket;
